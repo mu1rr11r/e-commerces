@@ -1,0 +1,191 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/home">
+      <div class="logo-icon">
+        <i class="bi bi-bag-fill"></i>
+      </div>
+
+      <span class="logo-text">
+        Shop<span>Zone</span>
+      </span>
+    </a>
+
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+
+    <!-- Navbar Content -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Links -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/shop"
+            routerLinkActive="active">
+            Shop
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/categories"
+            routerLinkActive="active">
+            Categories
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/brands"
+            routerLinkActive="active">
+            Brands
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/wishlist"
+            routerLinkActive="active">
+            Wishlist
+          </a>
+        </li>
+
+      </ul>
+
+
+      <!-- Right Side -->
+      <div class="navbar-actions d-flex align-items-center gap-2">
+
+
+        <!-- Search -->
+        <div class="search-box">
+          <i class="bi bi-search"></i>
+
+          <input
+            type="text"
+            placeholder="Search products...">
+        </div>
+
+
+        <!-- Notification -->
+        <button
+          class="icon-btn"
+          type="button"
+          title="Notifications">
+
+          <i class="bi bi-bell"></i>
+
+          <span class="notification-badge">
+            3
+          </span>
+
+        </button>
+
+
+        <!-- Cart -->
+        <a
+          routerLink="/cart"
+          class="icon-btn position-relative"
+          title="Shopping Cart">
+
+          <i class="bi bi-cart3"></i>
+
+          <span class="cart-badge">
+            2
+          </span>
+
+        </a>
+
+
+        <!-- User -->
+        <div class="dropdown">
+
+          <button
+            class="user-btn dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+
+            <span class="user-icon">
+              <i class="bi bi-person"></i>
+            </span>
+
+            <span class="user-text">
+              Account
+            </span>
+
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/login">
+
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Login
+              </a>
+            </li>
+
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/register">
+
+                <i class="bi bi-person-plus me-2"></i>
+                Register
+              </a>
+            </li>
+
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/wishlist">
+
+                <i class="bi bi-heart me-2"></i>
+                My Wishlist
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</nav>

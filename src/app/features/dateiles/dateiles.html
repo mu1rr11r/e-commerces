@@ -1,0 +1,121 @@
+@if (product) {
+  <section class="detail-page">
+    <div class="container">
+      <nav class="breadcrumb-wrap" aria-label="breadcrumb">
+        <a routerLink="/home">Home</a>
+        <span>/</span>
+        <a routerLink="/shop">Shop</a>
+        <span>/</span>
+        <span>{{ product.category?.name || 'Product' }}</span>
+      </nav>
+
+      <div class="product-shell">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="gallery-panel">
+              <div class="main-image-box">
+                <button class="slider-arrow left" type="button" (click)="prevImage()" aria-label="Previous image">
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <img [src]="selectedImage || product.imageCover" [alt]="product.title" class="main-image">
+
+                <button class="slider-arrow right" type="button" (click)="nextImage()" aria-label="Next image">
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="thumb-row">
+                @for (image of gallery; track image; let i = $index) {
+                  <button
+                    type="button"
+                    class="thumb-box"
+                    [class.active]="image === selectedImage"
+                    (click)="setSelectedImage(image)">
+                    <img [src]="image" [alt]="product.title + ' ' + i" class="thumb-image">
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="info-panel">
+              <span class="product-tag">{{ product.category?.name || 'Chef Special' }}</span>
+              <h1>{{ product.title }}</h1>
+
+              <div class="rating-row">
+                <div class="stars">★★★★★</div>
+                <span>{{ product.ratingsAverage || 4.8 }}</span>
+                <small>({{ product.ratingsQuantity || 120 }} Reviews)</small>
+              </div>
+
+              <p class="product-description">
+                {{ product.description }}
+              </p>
+
+              <div class="price-row">
+                <span class="current-price">${{ product.price }}</span>
+                <span class="old-price">${{ (product.price * 1.35).toFixed(2) }}</span>
+              </div>
+
+              <div class="stock-row">
+                <span class="stock-label">Available:</span>
+                <span>{{ product.quantity }} items</span>
+              </div>
+
+              <div class="cta-row">
+                <button class="primary-btn" type="button">Add to Cart</button>
+                <button class="secondary-btn" type="button">Order Now</button>
+              </div>
+
+              <div class="mini-features">
+                <div class="feature-item">
+                  <i class="bi bi-truck"></i>
+                  <span>Fast delivery</span>
+                </div>
+                <div class="feature-item">
+                  <i class="bi bi-shield-check"></i>
+                  <span>Fresh & safe</span>
+                </div>
+                <div class="feature-item">
+                  <i class="bi bi-award"></i>
+                  <span>Premium quality</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <i class="bi bi-clock-history"></i>
+          <h3>Preparation</h3>
+          <p>Freshly cooked and packed with care for the best taste.</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="bi bi-emoji-smile"></i>
+          <h3>Flavor</h3>
+          <p>Balanced ingredients, rich taste, and a premium dining experience.</p>
+        </div>
+
+        <div class="detail-card">
+          <i class="bi bi-box-seam"></i>
+          <h3>Packaging</h3>
+          <p>Secure, clean, and presentation ready for every order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="empty-state">
+    <div class="container">
+      <div class="loading-box">
+        <i class="bi bi-hourglass-split"></i>
+        <p>Loading product details...</p>
+      </div>
+    </div>
+  </section>
+}

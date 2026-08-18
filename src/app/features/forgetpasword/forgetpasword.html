@@ -1,0 +1,198 @@
+
+  <div class="forgot-container">
+
+    <!-- ================= LEFT ================= -->
+
+    <div class="forgot-info">
+
+      <div class="logo">
+        <span>ShopZone</span>
+      </div>
+
+      <div class="info-content">
+
+        <h1>
+          Don't worry,<br>
+          we've got you.
+        </h1>
+
+        <p>
+          Reset your password in 3 quick steps and get back to shopping securely.
+        </p>
+
+      </div>
+
+      <div class="security">
+
+        <div class="security-icon">
+          🔒
+        </div>
+
+        <span>
+          Your information is safe with us.
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= RIGHT ================= -->
+
+    <div class="forgot-form">
+
+      <div class="back-login">
+        <a routerLink="/login">
+          ← Back to Login
+        </a>
+      </div>
+
+
+      <div class="form-header">
+
+        <div class="icon">
+          🔑
+        </div>
+
+        <h2>
+          Reset Password
+        </h2>
+
+        <p>
+          Step {{ currentStep + 1 }} of 3
+        </p>
+
+      </div>
+
+
+      <form class="form" [formGroup]="forgetForm" (ngSubmit)="nextStep()">
+
+        @if (currentStep === 0) {
+          <div class="input-group">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              placeholder="example@email.com"
+              formControlName="email"
+              [class.input-error]="forgetForm.get('email')?.invalid && forgetForm.get('email')?.touched"
+            >
+
+            @if (forgetForm.get('email')?.invalid && forgetForm.get('email')?.touched) {
+              <small class="error-message">
+                @if (forgetForm.get('email')?.hasError('required')) {
+                  Email is required.
+                }
+
+                @if (forgetForm.get('email')?.hasError('email')) {
+                  Please enter a valid email address.
+                }
+              </small>
+            }
+          </div>
+        }
+
+        @if (currentStep === 1) {
+          <div class="input-group">
+            <label>Verification Code</label>
+
+            <input
+              type="text"
+              placeholder="Enter the 6-digit code"
+              formControlName="resetCode"
+              [class.input-error]="forgetForm.get('resetCode')?.invalid && forgetForm.get('resetCode')?.touched"
+            >
+
+            @if (forgetForm.get('resetCode')?.invalid && forgetForm.get('resetCode')?.touched) {
+              <small class="error-message">
+                @if (forgetForm.get('resetCode')?.hasError('required')) {
+                  Verification code is required.
+                }
+
+                @if (forgetForm.get('resetCode')?.hasError('minlength')) {
+                  Code must be at least 6 characters.
+                }
+              </small>
+            }
+          </div>
+        }
+
+        @if (currentStep === 2) {
+          <div class="input-group">
+            <label>New Password</label>
+
+            <input
+              type="password"
+              placeholder="••••••••"
+              formControlName="newPassword"
+              [class.input-error]="forgetForm.get('newPassword')?.invalid && forgetForm.get('newPassword')?.touched"
+            >
+
+            @if (forgetForm.get('newPassword')?.invalid && forgetForm.get('newPassword')?.touched) {
+              <small class="error-message">
+                @if (forgetForm.get('newPassword')?.hasError('required')) {
+                  New password is required.
+                }
+
+                @if (forgetForm.get('newPassword')?.hasError('minlength')) {
+                  Password must be at least 6 characters.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="input-group">
+            <label>Confirm New Password</label>
+
+            <input
+              type="password"
+              placeholder="Re-enter your new password"
+              formControlName="confirmPassword"
+              [class.input-error]="forgetForm.get('confirmPassword')?.invalid && forgetForm.get('confirmPassword')?.touched"
+            >
+
+            @if (forgetForm.get('confirmPassword')?.invalid && forgetForm.get('confirmPassword')?.touched) {
+              <small class="error-message">
+                @if (forgetForm.get('confirmPassword')?.hasError('required')) {
+                  Please confirm your new password.
+                }
+
+                @if (forgetForm.get('confirmPassword')?.hasError('passwordMismatch')) {
+                  Passwords do not match.
+                }
+              </small>
+            }
+          </div>
+        }
+
+        @if (submitMessage) {
+          <small class="success-message">
+            {{ submitMessage }}
+          </small>
+        }
+
+        <div class="button-row">
+          @if (currentStep > 0) {
+            <button type="button" class="btn btn-outline-secondary secondary-btn" (click)="previousStep()">
+              Back
+            </button>
+          }
+
+          <button type="submit" class="btn reset-btn">
+            {{ currentStep === 2 ? 'Reset Password' : 'Next' }}
+          </button>
+        </div>
+
+      </form>
+
+
+      <div class="login-link">
+        Remember your password?
+        <a routerLink="/login">
+          Login
+        </a>
+      </div>
+
+    </div>
+
+  </div>

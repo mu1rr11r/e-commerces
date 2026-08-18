@@ -1,0 +1,105 @@
+<section class="brands-section">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="header-content">
+        <span class="section-badge">
+          <i class="fa-solid fa-star"></i>
+          Top Brands
+        </span>
+
+        <h2>
+          Explore Our
+          <span>Brands</span>
+        </h2>
+
+        <p>
+          Shop your favorite products from the world's most trusted brands.
+        </p>
+      </div>
+
+      <a routerLink="/brands" class="view-all">
+        View All
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="brands-grid">
+      @for (brand of brands; track brand._id) {
+        <div
+          class="brand-card"
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#brandModal"
+          (click)="openBrand(brand)">
+
+          <div class="brand-logo">
+            <img [src]="brand.image" [alt]="brand.name" />
+
+            <div class="brand-overlay">
+              <span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="brand-info">
+            <h3>{{ brand.name }}</h3>
+
+            <span class="shop-brand">
+              Shop Now
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<div class="modal fade" id="brandModal" tabindex="-1" aria-labelledby="brandModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content brand-modal-content">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      @if (selectedBrand) {
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <div class="brand-modal-image-wrap">
+                <img [src]="selectedBrand.image" [alt]="selectedBrand.name" class="brand-modal-image" />
+              </div>
+            </div>
+
+            <div class="col-md-7">
+              <span class="brand-modal-badge">Brand</span>
+              <h3 class="brand-modal-title">{{ selectedBrand.name }}</h3>
+
+              <p class="brand-modal-text">
+                {{ selectedBrand.description || 'Premium brand known for quality, trust, and a refined shopping experience tailored to modern lifestyles.' }}
+              </p>
+
+              <div class="brand-modal-meta">
+                <div>
+                  <strong>Collection</strong>
+                  <span>Featured</span>
+                </div>
+                <div>
+                  <strong>Category</strong>
+                  <span>Top Picks</span>
+                </div>
+              </div>
+
+              <button type="button" class="brand-modal-btn" data-bs-dismiss="modal">
+                View Collection
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

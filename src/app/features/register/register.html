@@ -1,0 +1,331 @@
+<div class="register-container">
+
+  <!-- LEFT -->
+  <div class="register-info">
+
+    <div class="logo">
+      <span>ShopZone</span>
+    </div>
+
+    <div class="info-content">
+      <h1>
+        Start your<br>
+        journey with us.
+      </h1>
+
+      <p>
+        Create your account and discover a smarter,
+        easier and more enjoyable shopping experience.
+      </p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <span>Fast & secure shopping</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <span>Exclusive offers & discounts</span>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <span>Easy order management</span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT -->
+  <div class="register-form">
+
+    <div class="form-header">
+      <h2>Create Account</h2>
+
+      <p>
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+    </div>
+
+
+    <form class="form" [formGroup]="registerForm" (ngSubmit)="registerSubmit()">
+
+      <!-- NAME -->
+      <div class="input-group">
+
+        <label>First Name</label>
+
+        <input
+          type="text"
+          placeholder="Enter first name"
+          formControlName="name"
+          [class.input-error]="
+            registerForm.get('name')?.invalid &&
+            registerForm.get('name')?.touched
+          "
+        >
+
+        @if (
+          registerForm.get('name')?.invalid &&
+          registerForm.get('name')?.touched
+        ) {
+
+          <small class="error-message">
+
+            @if (registerForm.get('name')?.hasError('required')) {
+              First name is required.
+            }
+
+            @if (registerForm.get('name')?.hasError('minlength')) {
+              First name must be at least 3 characters.
+            }
+
+            @if (registerForm.get('name')?.hasError('maxlength')) {
+              First name cannot exceed 20 characters.
+            }
+
+            @if (registerForm.get('name')?.hasError('pattern')) {
+              First name can contain letters only.
+            }
+
+          </small>
+
+        }
+
+      </div>
+
+
+      <!-- EMAIL -->
+      <div class="input-group">
+
+        <label>Email Address</label>
+
+        <input
+          type="email"
+          placeholder="example@email.com"
+          formControlName="email"
+          [class.input-error]="
+            registerForm.get('email')?.invalid &&
+            registerForm.get('email')?.touched
+          "
+        >
+
+        @if (
+          registerForm.get('email')?.invalid &&
+          registerForm.get('email')?.touched
+        ) {
+
+          <small class="error-message">
+
+            @if (registerForm.get('email')?.hasError('required')) {
+              Email address is required.
+            }
+
+            @if (registerForm.get('email')?.hasError('email')) {
+              Please enter a valid email address.
+            }
+
+          </small>
+
+        }
+
+      </div>
+
+
+      <!-- PHONE -->
+      <div class="input-group">
+
+        <label>Phone Number</label>
+
+        <input
+          type="tel"
+          placeholder="+20 123 456 7890"
+          formControlName="phone"
+          [class.input-error]="
+            registerForm.get('phone')?.invalid &&
+            registerForm.get('phone')?.touched
+          "
+        >
+
+        @if (
+          registerForm.get('phone')?.invalid &&
+          registerForm.get('phone')?.touched
+        ) {
+
+          <small class="error-message">
+
+            @if (registerForm.get('phone')?.hasError('required')) {
+              Phone number is required.
+            }
+
+            @if (registerForm.get('phone')?.hasError('pattern')) {
+              Please enter a valid phone number.
+            }
+
+          </small>
+
+        }
+
+      </div>
+
+
+      <!-- PASSWORDS -->
+      <div class="input-row">
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+
+          <label>Password</label>
+
+          <input
+            type="password"
+            placeholder="••••••••"
+            formControlName="password"
+            [class.input-error]="
+              registerForm.get('password')?.invalid &&
+              registerForm.get('password')?.touched
+            "
+          >
+
+          @if (
+            registerForm.get('password')?.invalid &&
+            registerForm.get('password')?.touched
+          ) {
+
+            <small class="error-message">
+
+              @if (registerForm.get('password')?.hasError('required')) {
+                Password is required.
+              }
+
+              @if (registerForm.get('password')?.hasError('minlength')) {
+                Password must be at least 8 characters.
+              }
+
+              @if (registerForm.get('password')?.hasError('maxlength')) {
+                Password cannot exceed 30 characters.
+              }
+
+              @if (registerForm.get('password')?.hasError('pattern')) {
+                Password must contain uppercase, lowercase and a number.
+              }
+
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="input-group">
+
+          <label>Confirm Password</label>
+
+          <input
+            type="password"
+            placeholder="••••••••"
+            formControlName="rePassword"
+            [class.input-error]="
+              registerForm.get('rePassword')?.invalid &&
+              registerForm.get('rePassword')?.touched
+            "
+          >
+
+          @if (
+            registerForm.get('rePassword')?.invalid &&
+            registerForm.get('rePassword')?.touched
+          ) {
+
+            <small class="error-message">
+
+              @if (registerForm.get('rePassword')?.hasError('required')) {
+                Please confirm your password.
+              }
+
+              @if (registerForm.get('rePassword')?.hasError('passwordMismatch')) {
+                Passwords do not match.
+              }
+
+            </small>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <!-- TERMS -->
+      <div class="terms">
+
+        <input
+          type="checkbox"
+          id="terms"
+          formControlName="terms"
+        >
+
+        <label for="terms">
+          I agree to the
+          <a href="http://localhost:4200/#">Terms & Conditions</a>
+          and
+          <a href="http://localhost:4200/#">Privacy Policy</a>
+        </label>
+
+      </div>
+
+      @if (
+        registerForm.get('terms')?.invalid &&
+        registerForm.get('terms')?.touched
+      ) {
+        <small class="error-message terms-error">
+          You must agree to the Terms & Conditions.
+        </small>
+      }
+
+      @if (signupError) {
+        <small class="error-message terms-error">
+          {{ signupError }}
+        </small>
+      }
+
+
+      <!-- BUTTON -->
+      <button
+        class="register-btn"
+        type="submit"
+      >
+        Create Account
+      </button>
+
+    </form>
+
+
+    <div class="divider">
+      Or continue with
+    </div>
+
+
+    <div class="social-buttons">
+
+      <button class="social-btn">
+        <span class="social-icon">G</span>
+        Google
+      </button>
+
+      <button class="social-btn">
+        <span class="social-icon">f</span>
+        Facebook
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

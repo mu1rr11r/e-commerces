@@ -1,0 +1,101 @@
+<section class="categories-section">
+  <div class="container">
+
+    <div class="section-header">
+      <div>
+        <span class="section-badge">
+          <i class="fa-solid fa-layer-group"></i>
+          Explore
+        </span>
+
+        <h2>Shop by <span>Category</span></h2>
+
+        <p>
+          Discover everything you need from our wide range of categories.
+        </p>
+      </div>
+
+      <a routerLink="/categories" class="view-all">
+        View All
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="categories-grid">
+      @for (category of categories; track category._id) {
+        <div
+          class="category-card"
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#categoryModal"
+          (click)="openCategory(category)">
+
+          <div class="category-image">
+            <img [src]="category.image" [alt]="category.name" />
+            <div class="image-overlay"></div>
+
+            <div class="category-arrow">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </div>
+          </div>
+
+          <div class="category-content">
+            <h3>{{ category.name }}</h3>
+
+            <span>
+              Explore Products
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>
+
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content category-modal-content">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      @if (selectedCategory) {
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <div class="modal-image-wrap">
+                <img [src]="selectedCategory.image" [alt]="selectedCategory.name" class="modal-image">
+              </div>
+            </div>
+
+            <div class="col-md-7">
+              <span class="modal-badge">Category</span>
+              <h3 class="modal-title">{{ selectedCategory.name }}</h3>
+
+              <p class="modal-text">
+                {{ selectedCategory.description || 'Fresh and premium products selected for a better shopping experience and a stylish lifestyle.' }}
+              </p>
+
+              <div class="modal-meta">
+                <div>
+                  <strong>Slug</strong>
+                  <span>{{ selectedCategory.slug || 'category' }}</span>
+                </div>
+                <div>
+                  <strong>Collection</strong>
+                  <span>Featured Picks</span>
+                </div>
+              </div>
+
+              <button type="button" class="modal-btn" data-bs-dismiss="modal">
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

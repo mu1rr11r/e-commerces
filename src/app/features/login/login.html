@@ -1,0 +1,163 @@
+
+    <div class="login-form">
+
+      <div class="logo">
+        <span>ShopZone
+</span>
+      </div>
+
+      <div class="form-header">
+        <h1>Welcome Back</h1>
+
+        <p>
+          Enter your details to access your account
+          and continue shopping.
+        </p>
+      </div>
+
+      <form class="form" [formGroup]="formlogin" (ngSubmit)="loginSubmit()">
+
+        <div class="input-group">
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            placeholder="example@email.com"
+            formControlName="email"
+            [class.input-error]="formlogin.get('email')?.invalid && formlogin.get('email')?.touched"
+          >
+
+          @if (formlogin.get('email')?.invalid && formlogin.get('email')?.touched) {
+            <small class="error-message">
+              @if (formlogin.get('email')?.hasError('required')) {
+                Email is required.
+              }
+
+              @if (formlogin.get('email')?.hasError('email')) {
+                Please enter a valid email address.
+              }
+            </small>
+          }
+        </div>
+
+
+        <div class="input-group">
+          <label>Password</label>
+
+          <input
+            type="password"
+            placeholder="••••••••"
+            formControlName="password"
+            [class.input-error]="formlogin.get('password')?.invalid && formlogin.get('password')?.touched"
+          >
+
+          @if (formlogin.get('password')?.invalid && formlogin.get('password')?.touched) {
+            <small class="error-message">
+              @if (formlogin.get('password')?.hasError('required')) {
+                Password is required.
+              }
+
+              @if (formlogin.get('password')?.hasError('minlength')) {
+                Password must be at least 6 characters.
+              }
+            </small>
+          }
+        </div>
+
+
+        <div class="password-row">
+
+          <div class="remember">
+            <input type="checkbox" id="remember">
+
+            <label for="remember">
+              Remember me
+            </label>
+          </div>
+
+          <a routerLink="/forgot-password" class="forgot">
+            Forgot Password?
+          </a>
+
+        </div>
+
+
+        @if (loginError) {
+          <small class="error-message">
+            {{ loginError }}
+          </small>
+        }
+
+        <button class="login-btn" type="submit">
+          Login to Account
+        </button>
+
+      </form>
+
+
+      <div class="divider">
+        Or continue with
+      </div>
+
+
+      <div class="social-buttons">
+
+        <button class="social-btn">
+          <span class="social-icon">G</span>
+          Google
+        </button>
+
+        <button class="social-btn">
+          <span class="social-icon">f</span>
+          Facebook
+        </button>
+
+      </div>
+
+
+      <div class="register-link">
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+      </div>
+
+    </div>
+
+
+    <!-- ================= RIGHT : INFO ================= -->
+
+    <div class="login-info">
+
+      <div class="info-logo">
+        <span>ShopZone
+</span>
+      </div>
+
+      <div class="info-content">
+
+        <h2>
+          Shop smarter.<br>
+          Live better.
+        </h2>
+
+        <p>
+          Sign in to explore thousands of products,
+          track your orders and enjoy exclusive deals
+          made just for you.
+        </p>
+
+      </div>
+
+
+      <div class="secure-box">
+
+        <h3>🔒 Your account is secure</h3>
+
+        <p>
+          We use advanced security technology
+          to keep your personal information safe.
+        </p>
+
+      </div>
+
+    </div>
+
