@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../core/auth/services/auth.service';
 
 @Component({
   selector: 'app-navber',
@@ -7,4 +8,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './navber.html',
   styleUrl: './navber.css',
 })
-export class Navber {}
+export class Navber {
+  protected readonly authService = inject(AuthService);
+
+  logout(): void {
+    this.authService.logout();
+  }
+}

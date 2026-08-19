@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/services/auth.service';
 import { RegisterService } from '../../core/auth/services/register.service';
 
 @Component({
@@ -11,6 +12,7 @@ import { RegisterService } from '../../core/auth/services/register.service';
 })
 export class Login {
   private readonly _Router = inject(Router);
+  private readonly _authService = inject(AuthService);
   private readonly _RegisterService = inject(RegisterService);
   private readonly fb = inject(FormBuilder);
   loginError = '';
@@ -31,6 +33,8 @@ export class Login {
     this._RegisterService.signin(this.formlogin.value).subscribe({
       next: (response) => {
         console.log('Login successful', response);
+        const userName = response.user?.name ?? response.name ?? 'Account';
+        this._authService.login(response.token, userName);
         this._Router.navigate(['/']);
       },
       error: (error) => {

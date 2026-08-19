@@ -140,36 +140,39 @@
             </span>
 
             <span class="user-text">
-              Account
+              {{ authService.userName() || 'Account' }}
             </span>
 
           </button>
 
           <ul class="dropdown-menu dropdown-menu-end shadow">
 
-            <li>
-              <a
-                class="dropdown-item"
-                routerLink="/login">
+            @if (authService.isLoggedIn()) {
+              <li>
+                <button class="dropdown-item" type="button" (click)="logout()">
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Logout
+                </button>
+              </li>
+            } @else {
+              <li>
+                <a class="dropdown-item" routerLink="/login">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>
+                  Login
+                </a>
+              </li>
 
-                <i class="bi bi-box-arrow-in-right me-2"></i>
-                Login
-              </a>
-            </li>
+              <li>
+                <a class="dropdown-item" routerLink="/register">
+                  <i class="bi bi-person-plus me-2"></i>
+                  Register
+                </a>
+              </li>
 
-            <li>
-              <a
-                class="dropdown-item"
-                routerLink="/register">
-
-                <i class="bi bi-person-plus me-2"></i>
-                Register
-              </a>
-            </li>
-
-            <li>
-              <hr class="dropdown-divider">
-            </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+            }
 
             <li>
               <a class="dropdown-item" routerLink="/wishlist">
