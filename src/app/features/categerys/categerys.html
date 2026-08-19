@@ -22,7 +22,7 @@
     </div>
 
     <div class="categories-grid">
-      @for (category of categories; track category._id) {
+      @for (category of categories(); track category._id) {
         <div
           class="category-card"
           type="button"
@@ -61,27 +61,27 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
-      @if (selectedCategory) {
+      @if (selectedCategory(); as currentCategory) {
         <div class="modal-body">
           <div class="row g-4 align-items-center">
             <div class="col-md-5">
               <div class="modal-image-wrap">
-                <img [src]="selectedCategory.image" [alt]="selectedCategory.name" class="modal-image">
+                <img [src]="currentCategory.image" [alt]="currentCategory.name" class="modal-image">
               </div>
             </div>
 
             <div class="col-md-7">
               <span class="modal-badge">Category</span>
-              <h3 class="modal-title">{{ selectedCategory.name }}</h3>
+              <h3 class="modal-title">{{ currentCategory.name }}</h3>
 
               <p class="modal-text">
-                {{ selectedCategory.description || 'Fresh and premium products selected for a better shopping experience and a stylish lifestyle.' }}
+                {{ currentCategory.description || 'Fresh and premium products selected for a better shopping experience and a stylish lifestyle.' }}
               </p>
 
               <div class="modal-meta">
                 <div>
                   <strong>Slug</strong>
-                  <span>{{ selectedCategory.slug || 'category' }}</span>
+                  <span>{{ currentCategory.slug || 'category' }}</span>
                 </div>
                 <div>
                   <strong>Collection</strong>

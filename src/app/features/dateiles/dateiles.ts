@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 
@@ -9,60 +9,64 @@ import { ProductService } from '../../core/services/product.service';
   templateUrl: './dateiles.html',
   styleUrl: './dateiles.css',
 })
-export class Dateiles implements OnInit {
+export class Dateiles {
   private readonly _productService = inject(ProductService);
   private readonly _activatedRoute = inject(ActivatedRoute);
 
-  product: any = null;
-  gallery: string[] = [];
-  selectedImage = '';
+  product = signal<any | null>(null);
+  gallery = signal<string[]>([]);
+  selectedImage = signal('');
 
-  ngOnInit(): void {
+  constructor() {
     this._activatedRoute.paramMap.subscribe((params) => {
       const id = params.get('id');
 
       if (!id) {
-        this.product = null;
-        this.gallery = [];
-        this.selectedImage = '';
+        this.product.set(null);
+        this.gallery.set([]);
+        this.selectedImage.set('');
         return;
       }
 
       this._productService.getProductById(id).subscribe({
         next: (data) => {
-          this.product = data?.data ?? data;
-          const images = this.product?.images ?? [];
-          this.gallery = images.length ? images : [this.product?.imageCover].filter(Boolean);
-          this.selectedImage = this.gallery[0] ?? this.product?.imageCover ?? '';
+          const product = data?.data ?? data;
+          const images = product?.images ?? [];
+          const gallery = images.length ? images : [product?.imageCover].filter(Boolean);
+          this.product.set(product);
+          this.gallery.set(gallery);
+          this.selectedImage.set(gallery[0] ?? product?.imageCover ?? '');
         },
         error: (err) => {
           console.error(err);
-          this.product = null;
-          this.gallery = [];
-          this.selectedImage = '';
+          this.product.set(null);
+          this.gallery.set([]);
+          this.selectedImage.set('');
         }
       });
     });
   }
 
   setSelectedImage(image: string): void {
-    this.selectedImage = image;
+    this.selectedImage.set(image);
   }
 
   nextImage(): void {
-    if (!this.gallery.length) return;
+    const gallery = this.gallery();
+    if (!gallery.length) return;
 
-    const currentIndex = this.gallery.indexOf(this.selectedImage);
-    const nextIndex = currentIndex >= this.gallery.length - 1 ? 0 : currentIndex + 1;
-    this.selectedImage = this.gallery[nextIndex];
+    const currentIndex = gallery.indexOf(this.selectedImage());
+    const nextIndex = currentIndex >= gallery.length - 1 ? 0 : currentIndex + 1;
+    this.selectedImage.set(gallery[nextIndex]);
   }
 
   prevImage(): void {
-    if (!this.gallery.length) return;
+    const gallery = this.gallery();
+    if (!gallery.length) return;
 
-    const currentIndex = this.gallery.indexOf(this.selectedImage);
-    const prevIndex = currentIndex <= 0 ? this.gallery.length - 1 : currentIndex - 1;
-    this.selectedImage = this.gallery[prevIndex];
+    const currentIndex = gallery.indexOf(this.selectedImage());
+    const prevIndex = currentIndex <= 0 ? gallery.length - 1 : currentIndex - 1;
+    this.selectedImage.set(gallery[prevIndex]);
   }
 }
 

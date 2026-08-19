@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategoriesService } from '../../core/services/categories.service';
 
@@ -9,27 +9,40 @@ import { CategoriesService } from '../../core/services/categories.service';
   templateUrl: './categerys.html',
   styleUrl: './categerys.css',
 })
-export class Categerys implements OnInit {
+export class Categerys {
+
   private readonly _categoriesService = inject(CategoriesService);
 
-  categories: any[] = [];
-  selectedCategory: any = null;
+  categories = signal<any[]>([]);
+  selectedCategory = signal<any | null>(null);
 
-  ngOnInit(): void {
+  constructor() {
+    this.getCategories();
+  }
+
+  getCategories(): void {
+
     this._categoriesService.getAllCategories().subscribe({
+
       next: (data: any) => {
-        this.categories = data?.data ?? data;
+
+        this.categories.set(data?.data ?? data ?? []);
+
       },
+
       error: (err) => {
-        console.error(err);
-        this.categories = [];
+
+        console.error('Categories Error:', err);
+
+        this.categories.set([]);
+
       }
+
     });
+
   }
 
   openCategory(category: any): void {
-    this.selectedCategory = category;
+    this.selectedCategory.set(category);
   }
 }
-
-

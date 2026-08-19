@@ -1,4 +1,4 @@
-@if (product) {
+@if (product(); as currentProduct) {
   <section class="detail-page">
     <div class="container">
       <nav class="breadcrumb-wrap" aria-label="breadcrumb">
@@ -6,7 +6,7 @@
         <span>/</span>
         <a routerLink="/shop">Shop</a>
         <span>/</span>
-        <span>{{ product.category?.name || 'Product' }}</span>
+        <span>{{ currentProduct.category?.name || 'Product' }}</span>
       </nav>
 
       <div class="product-shell">
@@ -18,7 +18,7 @@
                   <i class="bi bi-chevron-left"></i>
                 </button>
 
-                <img [src]="selectedImage || product.imageCover" [alt]="product.title" class="main-image">
+                <img [src]="selectedImage() || currentProduct.imageCover" [alt]="currentProduct.title" class="main-image">
 
                 <button class="slider-arrow right" type="button" (click)="nextImage()" aria-label="Next image">
                   <i class="bi bi-chevron-right"></i>
@@ -26,13 +26,13 @@
               </div>
 
               <div class="thumb-row">
-                @for (image of gallery; track image; let i = $index) {
+                @for (image of gallery(); track image; let i = $index) {
                   <button
                     type="button"
                     class="thumb-box"
-                    [class.active]="image === selectedImage"
+                    [class.active]="image === selectedImage()"
                     (click)="setSelectedImage(image)">
-                    <img [src]="image" [alt]="product.title + ' ' + i" class="thumb-image">
+                    <img [src]="image" [alt]="currentProduct.title + ' ' + i" class="thumb-image">
                   </button>
                 }
               </div>
@@ -41,27 +41,27 @@
 
           <div class="col-lg-6">
             <div class="info-panel">
-              <span class="product-tag">{{ product.category?.name || 'Chef Special' }}</span>
-              <h1>{{ product.title }}</h1>
+              <span class="product-tag">{{ currentProduct.category?.name || 'Chef Special' }}</span>
+              <h1>{{ currentProduct.title }}</h1>
 
               <div class="rating-row">
                 <div class="stars">★★★★★</div>
-                <span>{{ product.ratingsAverage || 4.8 }}</span>
-                <small>({{ product.ratingsQuantity || 120 }} Reviews)</small>
+                <span>{{ currentProduct.ratingsAverage || 4.8 }}</span>
+                <small>({{ currentProduct.ratingsQuantity || 120 }} Reviews)</small>
               </div>
 
               <p class="product-description">
-                {{ product.description }}
+                {{ currentProduct.description }}
               </p>
 
               <div class="price-row">
-                <span class="current-price">${{ product.price }}</span>
-                <span class="old-price">${{ (product.price * 1.35).toFixed(2) }}</span>
+                <span class="current-price">${{ currentProduct.price }}</span>
+                <span class="old-price">${{ (currentProduct.price * 1.35).toFixed(2) }}</span>
               </div>
 
               <div class="stock-row">
                 <span class="stock-label">Available:</span>
-                <span>{{ product.quantity }} items</span>
+                <span>{{ currentProduct.quantity }} items</span>
               </div>
 
               <div class="cta-row">
@@ -106,15 +106,6 @@
           <h3>Packaging</h3>
           <p>Secure, clean, and presentation ready for every order.</p>
         </div>
-      </div>
-    </div>
-  </section>
-} @else {
-  <section class="empty-state">
-    <div class="container">
-      <div class="loading-box">
-        <i class="bi bi-hourglass-split"></i>
-        <p>Loading product details...</p>
       </div>
     </div>
   </section>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 
@@ -11,7 +11,7 @@ import { ProductService } from '../../core/services/product.service';
 })
 export class Home {
  private readonly _productService = inject(ProductService);
- products: any[] = [];
+ products = signal<any[]>([]);
 
   product = [
     {
@@ -87,15 +87,27 @@ export class Home {
       rating: 4.6
     }
   ];
-ngOnInit(): void {
-  this._productService.getAllproducts().subscribe({
-    next: (data) => {
-      console.log(data);
-      this.products = data.data;
-    },
-    error: (err) => {
-      console.log(err);
-    }
-  });
-}
+  constructor() {
+    this.getProducts();
+  }
+
+  getProducts(): void {
+
+    this._productService.getAllproducts().subscribe({
+
+      next: (response) => {
+
+        this.products.set(response.data ?? []);
+
+      },
+
+      error: (error) => {
+
+        console.error('Products Error:', error);
+
+      }
+
+    });
+
+  }
 }

@@ -25,7 +25,7 @@
     </div>
 
     <div class="brands-grid">
-      @for (brand of brands; track brand._id) {
+      @for (brand of brands(); track brand._id) {
         <div
           class="brand-card"
           type="button"
@@ -65,21 +65,21 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
-      @if (selectedBrand) {
+      @if (selectedBrand(); as currentBrand) {
         <div class="modal-body">
           <div class="row g-4 align-items-center">
             <div class="col-md-5">
               <div class="brand-modal-image-wrap">
-                <img [src]="selectedBrand.image" [alt]="selectedBrand.name" class="brand-modal-image" />
+                <img [src]="currentBrand.image" [alt]="currentBrand.name" class="brand-modal-image" />
               </div>
             </div>
 
             <div class="col-md-7">
               <span class="brand-modal-badge">Brand</span>
-              <h3 class="brand-modal-title">{{ selectedBrand.name }}</h3>
+              <h3 class="brand-modal-title">{{ currentBrand.name }}</h3>
 
               <p class="brand-modal-text">
-                {{ selectedBrand.description || 'Premium brand known for quality, trust, and a refined shopping experience tailored to modern lifestyles.' }}
+                {{ currentBrand.description || 'Premium brand known for quality, trust, and a refined shopping experience tailored to modern lifestyles.' }}
               </p>
 
               <div class="brand-modal-meta">
