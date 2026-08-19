@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "functions": {
+    "api/index.mjs": {
+      "runtime": "nodejs22.x",
+      "includeFiles": [
+        "dist/e-commerce/browser/**",
+        "dist/e-commerce/server/**"
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/api/index.mjs"
+    }
+  ]
+}
