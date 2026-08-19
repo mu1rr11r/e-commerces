@@ -1,1 +1,354 @@
-<p>cart works!</p>
+<div class="cart-page py-5">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="cart-header mb-4">
+
+      <div>
+        <span class="cart-badge">
+          <i class="fa-solid fa-cart-shopping"></i>
+          Shopping Cart
+        </span>
+
+        <h1 class="fw-bold mt-2 mb-1">
+          Your Shopping Cart
+        </h1>
+
+        <p class="text-muted mb-0">
+          Review your products before completing your order
+        </p>
+      </div>
+
+      <div class="cart-count">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>1 Item</span>
+      </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="row g-4">
+
+      <!-- Products -->
+      <div class="col-lg-8">
+
+        <div class="cart-card">
+
+          <!-- Product -->
+          <div class="cart-item">
+
+            <!-- Image -->
+            <div class="product-image">
+
+              <img
+                src="https://dummyimage.com/180x180/f5f5f5/222"
+                alt="Premium Cotton T-Shirt">
+
+            </div>
+
+
+            <!-- Info -->
+            <div class="product-info">
+
+              <span class="product-category">
+                Men's Fashion
+              </span>
+
+              <h5 class="product-title">
+                Premium Cotton T-Shirt
+              </h5>
+
+              <p class="product-description">
+                Comfortable premium cotton t-shirt with modern design.
+              </p>
+
+              <div class="product-price">
+                $49.99
+              </div>
+
+
+              <!-- Actions -->
+              <div class="item-actions">
+
+                <!-- Quantity -->
+                <div class="quantity-box">
+
+                  <button
+                    type="button"
+                    class="quantity-btn"
+                    aria-label="Decrease quantity">
+
+                    <i class="fa-solid fa-minus"></i>
+
+                  </button>
+
+                  <span class="quantity-number">
+                    1
+                  </span>
+
+                  <button
+                    type="button"
+                    class="quantity-btn"
+                    aria-label="Increase quantity">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                  </button>
+
+                </div>
+
+
+                <!-- Remove -->
+                <button
+                  type="button"
+                  class="remove-btn">
+
+                  <i class="fa-regular fa-trash-can"></i>
+
+                  Remove
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Continue Shopping -->
+        <a
+          routerLink="/shop"
+          class="continue-shopping">
+
+          <i class="fa-solid fa-arrow-left"></i>
+
+          Continue Shopping
+
+        </a>
+
+      </div>
+
+
+      <!-- Order Summary -->
+      <div class="col-lg-4">
+
+        <div class="summary-card">
+
+          <!-- Summary Header -->
+          <div class="summary-title">
+
+            <h4>
+              Order Summary
+            </h4>
+
+            <i class="fa-solid fa-receipt"></i>
+
+          </div>
+
+
+          <!-- Subtotal -->
+          <div class="summary-row">
+
+            <span>
+              Subtotal
+            </span>
+
+            <strong>
+              $49.99
+            </strong>
+
+          </div>
+
+
+          <!-- Shipping -->
+          <div class="summary-row">
+
+            <span>
+              Shipping
+            </span>
+
+            <strong>
+              $10.00
+            </strong>
+
+          </div>
+
+
+          <!-- Discount -->
+          <div class="summary-row">
+
+            <span>
+              Discount
+            </span>
+
+            <strong class="discount">
+              -$5.00
+            </strong>
+
+          </div>
+
+
+          <div class="summary-divider"></div>
+
+
+          <!-- Total -->
+          <div class="summary-total">
+
+            <span>
+              Total
+            </span>
+
+            <strong>
+              $54.99
+            </strong>
+
+          </div>
+
+
+          <!-- Coupon -->
+          <div class="coupon-box">
+
+            <label>
+
+              <i class="fa-solid fa-ticket"></i>
+
+              Have a promo code?
+
+            </label>
+
+            <div class="input-group">
+
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Enter code">
+
+              <button
+                type="button"
+                class="coupon-btn">
+
+                Apply
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- Checkout -->
+          <button
+            type="button"
+            class="checkout-btn">
+
+            <span>
+              Proceed to Checkout
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+          </button>
+
+
+          <!-- Secure Checkout -->
+          <div class="secure-checkout">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <div>
+
+              <strong>
+                Secure Checkout
+              </strong>
+
+              <small>
+                Your payment information is protected
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Benefits -->
+        <div class="benefits-card">
+
+          <!-- Delivery -->
+          <div class="benefit">
+
+            <div class="benefit-icon">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div>
+
+              <strong>
+                Fast Delivery
+              </strong>
+
+              <span>
+                Delivery within 2-5 days
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- Returns -->
+          <div class="benefit">
+
+            <div class="benefit-icon">
+              <i class="fa-solid fa-rotate-left"></i>
+            </div>
+
+            <div>
+
+              <strong>
+                Easy Returns
+              </strong>
+
+              <span>
+                30 days return policy
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- Support -->
+          <div class="benefit">
+
+            <div class="benefit-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+
+              <strong>
+                24/7 Support
+              </strong>
+
+              <span>
+                We're here to help
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

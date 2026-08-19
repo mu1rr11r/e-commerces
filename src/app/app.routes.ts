@@ -9,6 +9,7 @@ import { Brands } from './features/brands/brands';
 import { Categerys } from './features/categerys/categerys';
 import { Dateiles } from './features/dateiles/dateiles';
 import { Notfound } from './features/notfound/notfound';
+import { authGuard } from './core/auth/guards/auth.guard';
 
 
 export const routes: Routes = [
@@ -32,12 +33,14 @@ export const routes: Routes = [
 
   {
     path: 'cart',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/cart/cart').then(m => m.Cart)
   },
 
   {
     path: 'wishlist',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/wishlist/wishlist').then(m => m.Wishlist)
   },

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/services/auth.service';
 import { RegisterService } from '../../core/auth/services/register.service';
 
@@ -12,6 +12,7 @@ import { RegisterService } from '../../core/auth/services/register.service';
 })
 export class Login {
   private readonly _Router = inject(Router);
+  private readonly _ActivatedRoute = inject(ActivatedRoute);
   private readonly _authService = inject(AuthService);
   private readonly _RegisterService = inject(RegisterService);
   private readonly fb = inject(FormBuilder);
@@ -35,7 +36,8 @@ export class Login {
         console.log('Login successful', response);
         const userName = response.user?.name ?? response.name ?? 'Account';
         this._authService.login(response.token, userName);
-        this._Router.navigate(['/']);
+        const returnUrl = this._ActivatedRoute.snapshot.queryParamMap.get('returnUrl');
+        this._Router.navigateByUrl(returnUrl?.startsWith('/') ? returnUrl : '/');
       },
       error: (error) => {
         const message = error?.error?.message ?? '';
