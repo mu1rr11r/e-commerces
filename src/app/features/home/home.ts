@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   selector: 'app-home',
@@ -11,6 +12,7 @@ import { ProductService } from '../../core/services/product.service';
 })
 export class Home {
  private readonly _productService = inject(ProductService);
+ private readonly _cartService = inject(CartService);
  products = signal<any[]>([]);
 
   product = [
@@ -104,6 +106,27 @@ export class Home {
       error: (error) => {
 
         console.error('Products Error:', error);
+
+      }
+
+    });
+
+  }
+
+  
+  addToCart(productId: string): void {
+
+    this._cartService.addToCart(productId).subscribe({
+
+      next: (response) => {
+
+        console.log('Product added to cart:', response);
+
+      },
+
+      error: (error) => {
+
+        console.error('Add to Cart Error:', error);
 
       }
 
